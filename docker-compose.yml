@@ -1,0 +1,21 @@
+services:                      # لیست برنامه‌هایی که می‌خوای اجرا بشن
+  kafka:                       # سرویس اول
+    image: apache/kafka:4.4.0  # از روی چه بسته‌ی آماده‌ای ساخته بشه
+    container_name: kafka      # اسم کانتینر
+    ports:
+      - "9092:9092"            # پورت سیستم تو : پورت داخل کانتینر
+
+  postgres:                    # سرویس دوم: دیتابیس
+    image: postgres:18
+    container_name: postgres18
+    environment:               # تنظیمات اولیه‌ی دیتابیس
+      POSTGRES_DB: monitoring  # اسم دیتابیس
+      POSTGRES_USER: app       # نام کاربری
+      POSTGRES_PASSWORD: app   # رمز
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql   # داده‌ها با پاک شدن کانتینر از بین نرن
+
+volumes:
+  pgdata:                      # تعریف همون فضای ذخیره‌سازی

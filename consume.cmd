@@ -1,0 +1,2 @@
+@echo off
+docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic sensor-data --from-beginning --formatter-property print.key=true --formatter-property print.partition=true
